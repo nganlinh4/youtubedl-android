@@ -574,6 +574,7 @@ def compile_launchers(repo: Path, abi: str, output: Path) -> None:
     ]
     sources = {
         "libpython.so": repo / "library/src/main/jniLibs/python_launcher.c",
+        "libqjs_runner.so": repo / "library/src/main/jniLibs/qjs_launcher.c",
         "libffmpeg.so": repo / "ffmpeg/src/main/jniLibs/ffmpeg_wrapper.c",
         "libffprobe.so": repo / "ffmpeg/src/main/jniLibs/ffprobe_wrapper.c",
     }
@@ -585,6 +586,7 @@ def install_outputs(repo: Path, output: Path, abis: list[str]) -> None:
     destinations = {
         "libpython.so": repo / "library/src/main/jniLibs",
         "libpython.zip.so": repo / "library/src/main/jniLibs",
+        "libqjs_runner.so": repo / "library/src/main/jniLibs",
         "libffmpeg.so": repo / "ffmpeg/src/main/jniLibs",
         "libffprobe.so": repo / "ffmpeg/src/main/jniLibs",
         "libffmpeg.zip.so": repo / "ffmpeg/src/main/jniLibs",
